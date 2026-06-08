@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Return Calculator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <style>
+    :root {
+      --navy: #0d2b55;
+      --blue: #1a4a8a;
+      --gold: #c9a84c;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+    .navbar { background: var(--navy) !important; }
+    .navbar-brand { color: var(--gold) !important; font-weight: 700; letter-spacing: 1px; }
+    .nav-link { color: rgba(255,255,255,0.8) !important; }
+    .nav-link:hover { color: var(--gold) !important; }
+
+    .app-hero {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 50px 20px 40px;
+      text-align: center;
+    }
+    .app-hero h1 { font-size: 2.2rem; color: var(--gold); letter-spacing: 1px; }
+    .app-hero p { opacity: 0.85; font-size: 1rem; max-width: 500px; margin: 0 auto; }
+
+    .calc-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    label { font-weight: 600; font-size: 0.92rem; color: #333; }
+    .form-control, .form-select {
+      border: 1.5px solid #d0d8e8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,74,138,0.12);
+    }
+
+    .input-group-text {
+      background: var(--navy);
+      color: var(--gold);
+      border: 1.5px solid var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-calculate {
+      background: var(--navy);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      padding: 12px 0;
+      border-radius: 8px;
+      width: 100%;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-calculate:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .result-box {
+      display: none;
+      background: linear-gradient(135deg, var(--navy), #1a3a6a);
+      color: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+    .result-box.show { display: block; }
+    .result-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+    .result-value { font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .result-sub { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 0;
+      font-size: 0.9rem;
+    }
+    .breakdown-row span:first-child { color: rgba(255,255,255,0.75); }
+    .breakdown-row span:last-child { font-weight: 600; color: #fff; }
+
+    .table-card {
+      display: none;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .table-card.show { display: block; }
+    .table th { background: var(--navy); color: var(--gold); font-size: 0.85rem; }
+    .table td { font-size: 0.88rem; }
+    .table tbody tr:hover { background: #f0f4ff; }
+
+    .bar-chart { margin-top: 20px; }
+    .bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 0.82rem; }
+    .bar-label { width: 60px; text-align: right; padding-right: 10px; color: #555; flex-shrink: 0; }
+    .bar-track { flex: 1; background: #e8ecf4; border-radius: 4px; height: 22px; overflow: hidden; }
+    .bar-fill-principal { background: var(--navy); height: 100%; display: inline-block; border-radius: 4px 0 0 4px; transition: width 0.6s ease; }
+    .bar-fill-growth { background: var(--gold); height: 100%; display: inline-block; transition: width 0.6s ease; }
+    .bar-total { width: 90px; text-align: right; padding-left: 10px; font-weight: 600; color: var(--navy); flex-shrink: 0; }
+
+    .quote-box {
+      border-left: 4px solid var(--gold);
+      padding: 12px 20px;
+      background: #fffdf0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--navy);
+      margin-top: 20px;
+      font-size: 0.92rem;
+    }
+
+    footer { background: var(--navy); color: rgba(255,255,255,0.65); text-align: center; padding: 20px; font-size: 0.85rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Hunter Price</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">Finance Page</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="app-hero">
+  <h1>📈 Investment Return Calculator</h1>
+  <p>See how your money grows with the power of compounding. Built by Hunter Price.</p>
+</div>
+
+<div class="container py-4" style="max-width: 860px;">
+  <div class="row g-4">
+
+    <!-- INPUT PANEL -->
+    <div class="col-lg-6">
+      <div class="calc-card">
+        <div class="section-label">Your Investment</div>
+
+        <div class="mb-3">
+          <label for="principal">Initial Investment</label>
+          <div class="input-group mt-1">
+            <span class="input-group-text">$</span>
+            <input type="number" id="principal" class="form-control" value="10000" min="0" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="monthly">Monthly Contribution</label>
+          <div class="input-group mt-1">
+            <span class="input-group-text">$</span>
+            <input type="number" id="monthly" class="form-control" value="500" min="0" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="rate">Annual Return Rate (%)</label>
+          <div class="input-group mt-1">
+            <input type="number" id="rate" class="form-control" value="8" min="0" max="100" step="0.1" />
+            <span class="input-group-text">%</span>
+          </div>
+          <div class="d-flex gap-2 mt-2 flex-wrap">
+            <button class="btn btn-sm btn-outline-secondary" onclick="setRate(4)">4% Conservative</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="setRate(8)">8% S&P 500 avg</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="setRate(12)">12% Aggressive</button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="years">Time Horizon</label>
+          <div class="input-group mt-1">
+            <input type="number" id="years" class="form-control" value="20" min="1" max="50" />
+            <span class="input-group-text">yrs</span>
+          </div>
+          <input type="range" id="yearSlider" min="1" max="50" value="20" class="form-range mt-2" oninput="syncSlider(this.value)" />
+        </div>
+
+        <div class="mb-4">
+          <label for="compound">Compounding Frequency</label>
+          <select id="compound" class="form-select mt-1">
+            <option value="12" selected>Monthly</option>
+            <option value="4">Quarterly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
+
+        <button class="btn-calculate" onclick="calculate()">Calculate Returns →</button>
+
+        <div class="quote-box mt-4">
+          "Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it." — Albert Einstein
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="col-lg-6">
+      <div id="resultBox" class="result-box">
+        <div class="result-label">Final Portfolio Value</div>
+        <div class="result-value" id="finalValue">—</div>
+        <div class="result-sub" id="resultSub">After <span id="yearsDisplay">—</span> years</div>
+
+        <div class="mt-4">
+          <div class="breakdown-row">
+            <span>💰 Total Contributed</span>
+            <span id="totalContrib">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>📈 Investment Growth</span>
+            <span id="totalGrowth">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>🔁 Growth Multiplier</span>
+            <span id="multiplier">—</span>
+          </div>
+          <div class="breakdown-row" style="border:none;">
+            <span>📊 Effective Rate (CAGR)</span>
+            <span id="cagr">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAR CHART -->
+      <div id="barCard" class="table-card mt-0">
+        <div class="section-label">Growth Over Time</div>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="d-flex gap-3 mt-3 small">
+          <span><span style="display:inline-block;width:14px;height:14px;background:var(--navy);border-radius:2px;margin-right:5px;"></span>Principal</span>
+          <span><span style="display:inline-block;width:14px;height:14px;background:var(--gold);border-radius:2px;margin-right:5px;"></span>Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YEAR BY YEAR TABLE -->
+  <div id="tableCard" class="table-card">
+    <div class="section-label">Year-by-Year Breakdown</div>
+    <div style="overflow-x:auto;">
+      <table class="table table-hover table-sm mb-0">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Contributed</th>
+            <th>Growth</th>
+            <th>Total Value</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <a href="scratch.html">← Back to Finance Page</a> &nbsp;·&nbsp;
+  <a href="index.html">Home</a> &nbsp;·&nbsp;
+  © 2025 Hunter C. Price
+</footer>
+
+<script>
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString();
+  }
+
+  function setRate(r) {
+    document.getElementById('rate').value = r;
+    calculate();
+  }
+
+  function syncSlider(v) {
+    document.getElementById('years').value = v;
+  }
+
+  document.getElementById('years').addEventListener('input', function() {
+    document.getElementById('yearSlider').value = this.value;
+  });
+
+  function calculate() {
+    const P = parseFloat(document.getElementById('principal').value) || 0;
+    const M = parseFloat(document.getElementById('monthly').value) || 0;
+    const annualRate = parseFloat(document.getElementById('rate').value) / 100 || 0;
+    const years = parseInt(document.getElementById('years').value) || 1;
+    const n = parseInt(document.getElementById('compound').value);
+
+    const r = annualRate / n;
+    const totalContrib = P + M * 12 * years;
+
+    // Calculate year-by-year
+    let rows = [];
+    let value = P;
+    let contributed = P;
+    const monthlyToN = M * 12 / n; // contributions per period
+
+    for (let y = 1; y <= years; y++) {
+      for (let p = 0; p < n; p++) {
+        value = (value + monthlyToN) * (1 + r);
+        contributed += monthlyToN;
+      }
+      rows.push({ year: y, contributed: contributed, growth: value - contributed, total: value });
+    }
+
+    const finalVal = value;
+    const growth = finalVal - totalContrib;
+    const mult = (finalVal / totalContrib).toFixed(2);
+    const cagrVal = (Math.pow(finalVal / P, 1 / years) - 1) * 100;
+
+    // Show results
+    document.getElementById('resultBox').classList.add('show');
+    document.getElementById('barCard').classList.add('show');
+    document.getElementById('tableCard').classList.add('show');
+
+    document.getElementById('finalValue').textContent = fmt(finalVal);
+    document.getElementById('yearsDisplay').textContent = years;
+    document.getElementById('totalContrib').textContent = fmt(totalContrib);
+    document.getElementById('totalGrowth').textContent = fmt(growth);
+    document.getElementById('multiplier').textContent = mult + 'x';
+    document.getElementById('cagr').textContent = cagrVal.toFixed(1) + '%';
+
+    // Build bar chart (show every 5 years or all years if ≤ 10)
+    const barData = years <= 10 ? rows : rows.filter(r => r.year % 5 === 0);
+    const maxVal = finalVal;
+    let barHTML = '';
+    barData.forEach(row => {
+      const pct = (row.contributed / maxVal) * 100;
+      const gPct = (row.growth / maxVal) * 100;
+      barHTML += `
+        <div class="bar-row">
+          <div class="bar-label">Yr ${row.year}</div>
+          <div class="bar-track">
+            <span class="bar-fill-principal" style="width:${pct.toFixed(1)}%"></span><span class="bar-fill-growth" style="width:${gPct.toFixed(1)}%"></span>
+          </div>
+          <div class="bar-total">${fmt(row.total)}</div>
+        </div>`;
+    });
+    document.getElementById('barChart').innerHTML = barHTML;
+
+    // Build table
+    const tableRows = rows.filter((r, i) => years <= 10 || i % 5 === 4 || i === rows.length - 1);
+    let tableHTML = '';
+    tableRows.forEach(row => {
+      tableHTML += `<tr>
+        <td><strong>${row.year}</strong></td>
+        <td>${fmt(row.contributed)}</td>
+        <td style="color:var(--gold);font-weight:600;">${fmt(row.growth)}</td>
+        <td><strong>${fmt(row.total)}</strong></td>
+      </tr>`;
+    });
+    document.getElementById('tableBody').innerHTML = tableHTML;
+  }
+
+  // Run on load
+  calculate();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+/* Hunter Price — Finance Scratch Page Stylesheet */
+
+/* =====================
+   CSS VARIABLES
+   ===================== */
+:root {
+  --navy: #0d2b55;
+  --blue: #1a4a8a;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --cream: #fdf9f0;
+  --dark: #111827;
+  --text: #2d3748;
+  --light-gray: #f0f4f8;
+}
+
+/* =====================
+   BASE / BODY
+   ===================== */
+body {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  background-color: var(--cream);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================
+   NAVIGATION DIV
+   ===================== */
+#top-nav {
+  background-color: var(--navy);
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#top-nav .nav-brand {
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+#top-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+}
+
+#top-nav ul li a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+#top-nav ul li a:hover {
+  color: var(--gold);
+}
+
+/* =====================
+   HERO DIV
+   ===================== */
+#hero {
+  background-image: linear-gradient(rgba(13,43,85,0.82), rgba(13,43,85,0.75)),
+    url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px 80px;
+}
+
+#hero h1 {
+  font-size: 3rem;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+#hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+#hero .hero-links a {
+  color: var(--gold);
+  text-decoration: none;
+  margin: 0 14px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+#hero .hero-links a:hover {
+  border-bottom-color: var(--gold);
+}
+
+/* =====================
+   MAIN CONTENT DIV
+   ===================== */
+#main-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+
+/* =====================
+   SECTION HEADERS
+   ===================== */
+.section-title {
+  font-size: 1.6rem;
+  color: var(--navy);
+  border-left: 5px solid var(--gold);
+  padding-left: 14px;
+  margin-bottom: 1.2rem;
+  font-weight: bold;
+}
+
+/* =====================
+   CONTENT BLOCKS
+   ===================== */
+.content-block {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 36px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.content-block p {
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* =====================
+   LISTS
+   ===================== */
+ol.outer-list {
+  line-height: 2;
+  font-size: 1rem;
+  padding-left: 20px;
+}
+
+ol.outer-list li {
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+ul.inner-list {
+  font-weight: normal;
+  color: var(--text);
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+ul.inner-list li::marker {
+  color: var(--gold);
+}
+
+/* =====================
+   IMAGES
+   ===================== */
+.finance-img {
+  width: 100%;
+  border-radius: 8px;
+  margin: 16px 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.img-caption {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #888;
+  margin-top: -8px;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+/* =====================
+   VIDEO WRAPPER
+   ===================== */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+/* =====================
+   QUOTES
+   ===================== */
+blockquote {
+  border-left: 4px solid var(--gold);
+  margin: 24px 0;
+  padding: 12px 20px;
+  background: #fffdf0;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--navy);
+  border-radius: 0 6px 6px 0;
+}
+
+/* =====================
+   ANCHOR LINKS (on-page)
+   ===================== */
+.anchor-nav {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin-bottom: 36px;
+}
+
+.anchor-nav p {
+  color: var(--gold);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.anchor-nav a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.anchor-nav a:hover {
+  color: var(--gold);
+}
+
+/* =====================
+   TABLEAU EMBED
+   ===================== */
+.tableau-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* =====================
+   WEB APP LINK BUTTON
+   ===================== */
+.app-btn {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--gold);
+  padding: 12px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border: 2px solid var(--gold);
+  transition: background 0.2s, color 0.2s;
+  margin-top: 10px;
+}
+
+.app-btn:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* =====================
+   FOOTER DIV
+   ===================== */
+#footer {
+  background-color: var(--navy);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.88rem;
+}
+
+#footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+#footer a:hover {
+  text-decoration: underline;
+}
